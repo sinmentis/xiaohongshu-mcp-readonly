@@ -109,3 +109,9 @@ responsible for account safety, data handling, access frequency, and compliance.
 
 Licensed under Apache License 2.0. See [LICENSE](LICENSE), [NOTICE](NOTICE), and
 [docs/upstream.md](docs/upstream.md) for licensing and attribution.
+
+## Support
+
+If this project is useful to you, you can buy me a coffee on Ko-fi.
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/sinmentis)

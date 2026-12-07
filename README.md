@@ -98,3 +98,9 @@ Cookie 文件包含完整登录状态，请当成密码，不要上传、分享�
 
 项目使用 Apache License 2.0。上游来源、协议和署名见
 [LICENSE](LICENSE)、[NOTICE](NOTICE) 和 [docs/upstream.md](docs/upstream.md)。
+
+## 支持
+
+如果这个项目对你有帮助，欢迎在 Ko-fi 请我喝杯咖啡。
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/sinmentis)
