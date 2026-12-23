@@ -6,13 +6,17 @@ import (
 	"time"
 
 	"github.com/go-rod/rod"
+	"github.com/go-rod/rod/lib/proto"
 	"github.com/pkg/errors"
+	"github.com/sirupsen/logrus"
 )
 
 const (
-	initialLoginQRCodeSelector  = ".login-container .qrcode-img"
+	initialLoginQRCodeSelector  = ".login-container .qrcode-img, .xhs-adaptive-login-container .qrcode-img"
 	deviceVerificationSelector  = ".r-captcha-modal .qrcode-img"
-	loginContainerSelector      = ".login-container"
+	loginContainerSelector      = ".login-container, .xhs-adaptive-login-container"
+	qrLoginOptionSelector       = "button.xhs-third-party-login-button"
+	qrLoginOptionText           = "/QR code|二维码/i"
 	loginPageSettleDelay        = 2 * time.Second
 	loginQRCodeWaitTimeout      = 15 * time.Second
 	loginStatusCheckSettleDelay = 1 * time.Second
@@ -112,6 +116,9 @@ func (a *LoginAction) Login(ctx context.Context) error {
 	if state.Stage == LoginStageLoggedIn {
 		return nil
 	}
+	if err := a.revealQRCodeLogin(ctx); err != nil {
+		return err
+	}
 	if !a.WaitForLogin(ctx) {
 		return errors.New("login was not completed")
 	}
@@ -123,8 +130,29 @@ func (a *LoginAction) FetchLoginState(ctx context.Context) (LoginState, error) {
 	if err != nil || state.Stage != LoginStageUnknown {
 		return state, err
 	}
+	if err := a.revealQRCodeLogin(ctx); err != nil {
+		return state, err
+	}
 
 	return waitForLoginState(ctx, state, loginQRCodeWaitTimeout, loginStatePollingInterval, a.CurrentState)
+}
+
+// revealQRCodeLogin opens the QR option on login pages that first offer
+// third-party sign-in buttons. Pages that already show a QR code are unchanged.
+func (a *LoginAction) revealQRCodeLogin(ctx context.Context) error {
+	pp := a.page.Context(ctx).Timeout(loginStatusCheckTimeout)
+	exists, option, err := pp.HasR(qrLoginOptionSelector, qrLoginOptionText)
+	if err != nil {
+		return errors.Wrap(err, "find QR login option failed")
+	}
+	if !exists || option == nil {
+		return nil
+	}
+	if err := option.Click(proto.InputMouseButtonLeft, 1); err != nil {
+		return errors.Wrap(err, "open QR login option failed")
+	}
+	logrus.Info("Opened the QR login option")
+	return nil
 }
 
 func (a *LoginAction) WaitForLogin(ctx context.Context) bool {
