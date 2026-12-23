@@ -4,6 +4,9 @@ All notable changes are documented here.
 
 ## Unreleased
 
+- Open the QR option on redesigned RedNote login pages that first show
+  third-party sign-in buttons, and recognize the new login container.
+
 - Report login and security-verification redirects separately from empty search
   results. Search stops without automatically retrying or attempting verification.
   Adapted from [xpzouying/xiaohongshu-mcp#872](https://github.com/xpzouying/xiaohongshu-mcp/pull/872).
